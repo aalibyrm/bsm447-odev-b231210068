@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { View, Text, FlatList, ActivityIndicator, StyleSheet } from 'react-native';
+import { View, Text, TextInput, FlatList, ActivityIndicator, StyleSheet } from 'react-native';
 
 // Varyant b: JavaScript haberleri
 const API_URL = 'https://hn.algolia.com/api/v1/search?tags=story&query=javascript';
@@ -7,6 +7,7 @@ const API_URL = 'https://hn.algolia.com/api/v1/search?tags=story&query=javascrip
 export default function ListScreen() {
   const [news, setNews] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [search, setSearch] = useState(''); // arama kutusundaki yazı
 
   // Ekran ilk açıldığında haberleri bir kez çek
   useEffect(() => {
@@ -31,6 +32,11 @@ export default function ListScreen() {
     );
   }
 
+  // Arama: iki tarafı da küçük harfe çevirip karşılaştır (büyük/küçük harfe duyarsız)
+  const filteredNews = news.filter((item) =>
+    item.title.toLowerCase().includes(search.toLowerCase())
+  );
+
   // Listedeki her satır
   function renderItem({ item }) {
     return (
@@ -44,15 +50,34 @@ export default function ListScreen() {
   }
 
   return (
-    <FlatList
-      data={news}
-      keyExtractor={(item) => item.objectID}
-      renderItem={renderItem}
-    />
+    <View style={styles.container}>
+      <TextInput
+        style={styles.searchInput}
+        placeholder="Haberlerde ara..."
+        value={search}
+        onChangeText={setSearch}
+      />
+      <FlatList
+        data={filteredNews}
+        keyExtractor={(item) => item.objectID}
+        renderItem={renderItem}
+      />
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+  searchInput: {
+    margin: 10,
+    padding: 10,
+    borderWidth: 1,
+    borderColor: '#ccc',
+    borderRadius: 8,
+    backgroundColor: '#fff',
+  },
   center: {
     flex: 1,
     alignItems: 'center',

@@ -1,10 +1,18 @@
 import { useEffect, useState } from 'react';
-import { View, Text, TextInput, FlatList, ActivityIndicator, StyleSheet } from 'react-native';
+import {
+  View,
+  Text,
+  TextInput,
+  FlatList,
+  TouchableOpacity,
+  ActivityIndicator,
+  StyleSheet,
+} from 'react-native';
 
 // Varyant b: JavaScript haberleri
 const API_URL = 'https://hn.algolia.com/api/v1/search?tags=story&query=javascript';
 
-export default function ListScreen() {
+export default function ListScreen({ navigation }) {
   const [news, setNews] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState(''); // arama kutusundaki yazı
@@ -37,15 +45,18 @@ export default function ListScreen() {
     item.title.toLowerCase().includes(search.toLowerCase())
   );
 
-  // Listedeki her satır
+  // Listedeki her satır; dokununca haberi parametre olarak Detay ekranına gönder
   function renderItem({ item }) {
     return (
-      <View style={styles.row}>
+      <TouchableOpacity
+        style={styles.row}
+        onPress={() => navigation.navigate('Detay', { news: item })}
+      >
         <Text style={styles.title}>{item.title}</Text>
         <Text style={styles.info}>
           ▲ {item.points} puan · 💬 {item.num_comments} yorum
         </Text>
-      </View>
+      </TouchableOpacity>
     );
   }
 

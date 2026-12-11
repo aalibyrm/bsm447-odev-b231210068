@@ -1,4 +1,5 @@
 import { View, Text, Button, Linking, StyleSheet } from 'react-native';
+import { timeAgo } from '../utils/timeAgo';
 
 export default function DetailScreen({ route }) {
   // Liste ekranından gönderilen haber
@@ -18,7 +19,9 @@ export default function DetailScreen({ route }) {
       <Text style={styles.value}>{news.author}</Text>
 
       <Text style={styles.label}>Tarih</Text>
-      <Text style={styles.value}>{date}</Text>
+      <Text style={styles.value}>
+        {date} ({timeAgo(news.created_at)})
+      </Text>
 
       <Text style={styles.label}>Link</Text>
       <Text style={styles.value}>{link}</Text>

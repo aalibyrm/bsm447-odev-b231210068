@@ -8,6 +8,7 @@ import {
   ActivityIndicator,
   StyleSheet,
 } from 'react-native';
+import { timeAgo } from '../utils/timeAgo';
 
 // Varyant b: JavaScript haberleri
 const API_URL = 'https://hn.algolia.com/api/v1/search?tags=story&query=javascript';
@@ -52,9 +53,12 @@ export default function ListScreen({ navigation }) {
         style={styles.row}
         onPress={() => navigation.navigate('Detay', { news: item })}
       >
+        {/* 500 ve üstü puan alan haberlere "Popüler" rozeti */}
+        {item.points >= 500 && <Text style={styles.badge}>Popüler</Text>}
+
         <Text style={styles.title}>{item.title}</Text>
         <Text style={styles.info}>
-          ▲ {item.points} puan · 💬 {item.num_comments} yorum
+          ▲ {item.points} puan · 💬 {item.num_comments} yorum · {timeAgo(item.created_at)}
         </Text>
       </TouchableOpacity>
     );
@@ -107,5 +111,16 @@ const styles = StyleSheet.create({
   info: {
     marginTop: 4,
     color: 'gray',
+  },
+  badge: {
+    alignSelf: 'flex-start',
+    backgroundColor: 'orange',
+    color: '#fff',
+    fontWeight: 'bold',
+    fontSize: 12,
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    borderRadius: 10,
+    marginBottom: 4,
   },
 });

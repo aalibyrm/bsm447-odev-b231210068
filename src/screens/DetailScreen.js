@@ -1,9 +1,32 @@
+import { useEffect, useState } from 'react';
 import { View, Text, Button, Linking, StyleSheet } from 'react-native';
 import { timeAgo } from '../utils/timeAgo';
+import { getSavedNews, saveNews, removeNews } from '../storage/savedNews';
 
 export default function DetailScreen({ route }) {
   // Liste ekranından gönderilen haber
   const { news } = route.params;
+
+  // Bu haber kaydedilmiş mi?
+  const [saved, setSaved] = useState(false);
+
+  // Ekran açılınca haberin kayıtlı olup olmadığına bak
+  useEffect(() => {
+    getSavedNews().then((list) => {
+      setSaved(list.some((item) => item.objectID === news.objectID));
+    });
+  }, []);
+
+  // Kaydet / Kaydedilenlerden çıkar düğmesi
+  async function toggleSave() {
+    if (saved) {
+      await removeNews(news.objectID);
+      setSaved(false);
+    } else {
+      await saveNews(news);
+      setSaved(true);
+    }
+  }
 
   // Haberin linki yoksa Hacker News'teki kendi sayfasını aç
   const link = news.url || `https://news.ycombinator.com/item?id=${news.objectID}`;
@@ -26,7 +49,17 @@ export default function DetailScreen({ route }) {
       <Text style={styles.label}>Link</Text>
       <Text style={styles.value}>{link}</Text>
 
-      <Button title="Haberi aç" onPress={() => Linking.openURL(link)} />
+      <View style={styles.button}>
+        <Button title="Haberi aç" onPress={() => Linking.openURL(link)} />
+      </View>
+
+      <View style={styles.button}>
+        <Button
+          title={saved ? 'Kaydedilenlerden çıkar' : 'Kaydet'}
+          color={saved ? 'red' : 'green'}
+          onPress={toggleSave}
+        />
+      </View>
     </View>
   );
 }
@@ -49,5 +82,8 @@ const styles = StyleSheet.create({
   value: {
     fontSize: 16,
     marginBottom: 8,
+  },
+  button: {
+    marginTop: 10,
   },
 });

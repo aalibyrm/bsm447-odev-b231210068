@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { View, Text, Button, Linking, StyleSheet } from 'react-native';
+import { View, Text, Button, Linking, Share, StyleSheet } from 'react-native';
 import { timeAgo } from '../utils/timeAgo';
 import { getSavedNews, saveNews, removeNews } from '../storage/savedNews';
 
@@ -31,6 +31,13 @@ export default function DetailScreen({ route }) {
   // Haberin linki yoksa Hacker News'teki kendi sayfasını aç
   const link = news.url || `https://news.ycombinator.com/item?id=${news.objectID}`;
 
+  // Ek kural 9: haberin başlığını ve linkini paylaş
+  function shareNews() {
+    Share.share({
+      message: news.title + '\n' + link,
+    });
+  }
+
   // Tarihi okunur hâle getir (ör. 11.10.2016 18:00:38)
   const date = new Date(news.created_at).toLocaleString('tr-TR');
 
@@ -51,6 +58,10 @@ export default function DetailScreen({ route }) {
 
       <View style={styles.button}>
         <Button title="Haberi aç" onPress={() => Linking.openURL(link)} />
+      </View>
+
+      <View style={styles.button}>
+        <Button title="Paylaş" onPress={shareNews} />
       </View>
 
       <View style={styles.button}>

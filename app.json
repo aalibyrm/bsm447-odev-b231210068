@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "bsm447-odev-b231210068",
+    "name": "JS Haberleri",
     "slug": "bsm447-odev-b231210068",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -10,15 +10,17 @@
       "supportsTablet": true
     },
     "android": {
+      "package": "com.b231210068.jshaberleri",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
+        "backgroundColor": "#F7DF1E",
+        "foregroundImage": "./assets/adaptive-icon.png"
       }
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      "expo-status-bar"
+    ]
   }
 }

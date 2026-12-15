@@ -1,4 +1,6 @@
-# BSM447 Dönem Ödevi – Teknoloji Haberleri
+# JS Haberleri – BSM447 Dönem Ödevi
+
+Hacker News'teki JavaScript haberlerini listeleyen, arayan, kaydeden ve paylaşan React Native + Expo uygulaması.
 
 | | |
 |---|---|
@@ -12,29 +14,40 @@ API adresi: `https://hn.algolia.com/api/v1/search?tags=story&query=javascript`
 
 ## Ekranlar
 
-- **Liste:** Haberler API'den çekilir, arama kutusuyla süzülür.
-- **Detay:** Seçilen haberin ayrıntısı, "Kaydet / Kaydedilenlerden çıkar", "Haberi aç" ve "Paylaş" düğmeleri.
-- **Kaydedilenler:** Kaydedilen haberler; uygulama kapatılıp açılınca yerinde durur.
+- **Liste:** Haberler uygulama açılınca API'den çekilir ve FlatList ile listelenir (başlık, puan, yorum sayısı, "x saat önce"). Üstteki arama kutusu listeyi büyük/küçük harfe duyarsız süzer. Puanı 500 ve üstü olan haberlerde "Popüler" rozeti görünür.
+- **Detay:** Seçilen haber navigasyon parametresiyle (`route.params`) gelir. Yazar, tarih ve link gösterilir. Düğmeler: **Haberi aç** (link yoksa Hacker News sayfası), **Paylaş** (başlık + link) ve **Kaydet / Kaydedilenlerden çıkar**.
+- **Kaydedilenler:** Kaydedilen haberler AsyncStorage'da saklanır; uygulama kapatılıp açılınca yerinde durur. Bir kayda dokununca aynı Detay ekranı açılır.
+
+Düzen: Liste ve Kaydedilenler alt sekmelerde (Bottom Tab Navigator), Detay ekranı Stack Navigator ile bunların üstünde açılır.
 
 ## Klasör yapısı
 
 ```
-App.js                    -> Navigasyon (alt sekmeler + stack)
-src/screens/ListScreen.js -> Liste ekranı
-src/screens/DetailScreen.js -> Detay ekranı
+App.js                      -> Navigasyon (alt sekmeler + stack)
+src/screens/ListScreen.js   -> Liste ekranı (fetch, arama, FlatList)
+src/screens/DetailScreen.js -> Detay ekranı (Haberi aç, Paylaş, Kaydet)
 src/screens/SavedScreen.js  -> Kaydedilenler ekranı
-src/storage/savedNews.js  -> AsyncStorage ile kaydetme / silme
-src/utils/timeAgo.js      -> "x saat önce" hesaplayan yardımcı fonksiyon
+src/storage/savedNews.js    -> AsyncStorage ile okuma / ekleme / silme
+src/utils/timeAgo.js        -> "x saat önce" hesaplayan fonksiyon
+```
+
+## Çalıştırma
+
+```
+npm install
+npx expo start
 ```
 
 ## Ekran görüntüleri
 
-_(Eklenecek)_
+| Liste | Detay | Kaydedilenler |
+|---|---|---|
+| ![Liste](screenshots/liste.png) | ![Detay](screenshots/detay.png) | ![Kaydedilenler](screenshots/kaydedilenler.png) |
 
 ## APK
 
-_(Eklenecek)_
+APK bağlantısı: _(eklenecek)_
 
 ## Ekran kaydı
 
-_(Eklenecek)_
+Üç ekranı gösteren ekran kaydı: _(eklenecek)_

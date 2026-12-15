@@ -42,12 +42,12 @@ npx expo start
 
 | Liste | Detay | Kaydedilenler |
 |---|---|---|
-| ![Liste](screenshots/liste.png) | ![Detay](screenshots/detay.png) | ![Kaydedilenler](screenshots/kaydedilenler.png) |
+| <img src="screenshots/liste.jpeg" width="250"> | <img src="screenshots/detay.jpeg" width="250"> | <img src="screenshots/kaydedilenler.jpeg" width="250"> |
 
 ## APK
 
-APK bağlantısı: _(eklenecek)_
+APK (EAS Build, preview profili): https://expo.dev/accounts/aalibyrm/projects/bsm447-odev-b231210068/builds/eff5dd0a-b91b-4906-9a30-52ce48d724a1
 
 ## Ekran kaydı
 
-Üç ekranı gösteren ekran kaydı: _(eklenecek)_
+Üç ekranı gösteren ekran kaydı: https://drive.google.com/file/d/1vdwERqj_XDNMOWYdhCjRy3w31GAwjZ6u/view?usp=sharing
